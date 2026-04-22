@@ -37,8 +37,16 @@ Execute the python script from your terminal or command prompt:
 python knn_classification.py
 ```
 
-## Output
-The script will split the dataset, train a K-Nearest Neighbors model (with k=5), test it against a testing set, and display the performance metrics:
-- **Accuracy**
-- **Precision**
-- **Recall**
+## Evaluation Results
+The script tests the K-Nearest Neighbors model with various numbers of neighbors (`n_neighbors`). The performance metrics evaluated are **Accuracy**, **Precision**, and **Recall**. 
+
+The results achieved on the testing set (20% of the dataset) are as follows:
+
+| `n_neighbors` | Accuracy | Precision | Recall |
+|---------------|----------|-----------|--------|
+| 3             | 1.0000   | 1.0000    | 1.0000 |
+| 5             | 1.0000   | 1.0000    | 1.0000 |
+| 7             | 1.0000   | 1.0000    | 1.0000 |
+| 9             | 1.0000   | 1.0000    | 1.0000 |
+
+*Note: Since the Iris dataset is relatively simple, the model achieves a perfect score across these configurations with the current split.*

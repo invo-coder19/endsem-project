@@ -22,21 +22,27 @@ scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
-# Initialize the KNN classifier
-knn = KNeighborsClassifier(n_neighbors=5)
+# Hyperparameters to test
+neighbors_list = [3, 5, 7, 9]
 
-# Train the model
-knn.fit(X_train, y_train)
+print(f"{'n_neighbors':<12} | {'Accuracy':<10} | {'Precision':<10} | {'Recall':<10}")
+print("-" * 50)
 
-# Make predictions on the test set
-y_pred = knn.predict(X_test)
+for n in neighbors_list:
+    # Initialize the KNN classifier
+    knn = KNeighborsClassifier(n_neighbors=n)
+    
+    # Train the model
+    knn.fit(X_train, y_train)
+    
+    # Make predictions on the test set
+    y_pred = knn.predict(X_test)
+    
+    # Calculate metrics
+    accuracy = accuracy_score(y_test, y_pred)
+    precision = precision_score(y_test, y_pred, average='weighted')
+    recall = recall_score(y_test, y_pred, average='weighted')
+    
+    # Display the results
+    print(f"{n:<12} | {accuracy:.4f}     | {precision:.4f}     | {recall:.4f}")
 
-# Calculate metrics
-accuracy = accuracy_score(y_test, y_pred)
-precision = precision_score(y_test, y_pred, average='weighted')
-recall = recall_score(y_test, y_pred, average='weighted')
-
-# Display the results
-print(f"Accuracy: {accuracy:.4f}")
-print(f"Precision: {precision:.4f}")
-print(f"Recall: {recall:.4f}")
